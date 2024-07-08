@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import 'package:tutoring_system/notifiers/sheet_notifier.dart';
 import 'package:tutoring_system/notifiers/theme_notifier.dart';
+import 'package:tutoring_system/views/auth/verify_code_screen.dart';
 
 void main() {
   runApp(
     MultiProvider(providers: [
       ChangeNotifierProvider(create: (context) => ThemeNotifier()),
+      ChangeNotifierProvider(create: (context) => SheetNotifier()),
     ],
     child: const MyApp(),
     )
@@ -23,16 +26,15 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Learning App',
       theme: themeNotifier.currentTheme,
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: MyHomePage(),
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+  const MyHomePage({super.key,});
 
 
-  final String title;
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -57,9 +59,7 @@ class _MyHomePageState extends State<MyHomePage> {
     final themeNotifier = Provider.of<ThemeNotifier>(context);
 
     return Scaffold(
-      appBar: AppBar(
-       title: Text(widget.title),
-      ),
+
       body: Center(
         // Center is a layout widget. It takes a single child and positions it
         // in the middle of the parent.

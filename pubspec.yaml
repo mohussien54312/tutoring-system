@@ -38,6 +38,8 @@ dependencies:
   flutter_local_notifications:
   provider:
   flutter_svg:
+  otp_text_field:
+
 
 dev_dependencies:
   flutter_test:
