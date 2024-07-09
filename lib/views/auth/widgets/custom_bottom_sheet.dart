@@ -18,15 +18,7 @@ void customBottomSheet(BuildContext context) {
             // color: Colors.white,
             borderRadius: BorderRadius.circular(23),
           ),
-          child: PageView(
-            controller: PageController(initialPage: pageManager.currentPage),
-            scrollDirection: Axis.horizontal,
-            physics: const NeverScrollableScrollPhysics(),
-            onPageChanged: (page) {
-              pageManager.setPage(page);
-            },
-            children: pageManager.pages,
-          ),
+          child: pageManager.pages[pageManager.currentPage],
         ),
 
       );

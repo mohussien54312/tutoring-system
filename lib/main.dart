@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Learning App',
       theme: themeNotifier.currentTheme,
-      home: MyHomePage(),
+      home: VerifyCodeScreen(),
     );
   }
 }

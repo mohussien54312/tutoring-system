@@ -11,7 +11,6 @@ class ForgotPasswordScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Consumer<SheetNotifier>(builder: (context, sheet, _){
-      final PageController _pageController = PageController(initialPage: sheet.currentPage);
       final theme = Provider.of<ThemeNotifier>(context);
 
       return BottomSheetView(
@@ -23,8 +22,7 @@ class ForgotPasswordScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 20.0),
               child: CustomBottomSheetSelector(onTap:(){
-                sheet.currentPage = 1;
-                _pageController.jumpToPage(1);
+                sheet.nextPage();
               },title: "Your email",icon: theme.isDarkMode ? 'assets/icons/sms_dark.png' : 'assets/icons/mail.png',subTitle: "Enter your email",),
             ),
             CustomBottomSheetSelector(onTap:(){},title: "Phone number",icon:theme.isDarkMode ? 'assets/icons/phone_dark.png' : 'assets/icons/phone.png',subTitle: "Enter your phone number",),
