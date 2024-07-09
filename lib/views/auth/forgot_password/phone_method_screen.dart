@@ -26,7 +26,6 @@ class PhoneMethodScreen extends StatelessWidget {
             padding: const EdgeInsets.only(top: 41),
             child: CustomColorfulButton(
                 onPressed: (){
-                  sheet.setPage(2);
                 },
                 text: "Send Link"),
           ),

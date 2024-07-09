@@ -22,10 +22,12 @@ class ForgotPasswordScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 20.0),
               child: CustomBottomSheetSelector(onTap:(){
-                sheet.nextPage();
+                sheet.setPage(1);
               },title: "Your email",icon: theme.isDarkMode ? 'assets/icons/sms_dark.png' : 'assets/icons/mail.png',subTitle: "Enter your email",),
             ),
-            CustomBottomSheetSelector(onTap:(){},title: "Phone number",icon:theme.isDarkMode ? 'assets/icons/phone_dark.png' : 'assets/icons/phone.png',subTitle: "Enter your phone number",),
+            CustomBottomSheetSelector(onTap:(){
+              sheet.setPage(2);
+            },title: "Phone number",icon:theme.isDarkMode ? 'assets/icons/phone_dark.png' : 'assets/icons/phone.png',subTitle: "Enter your phone number",),
           ],
         ),
       );
